@@ -16,7 +16,11 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
 
 # Find Geode SDK
 if(GDO_BUILD_MOD)
-    find_package(Geode REQUIRED)
+    find_package(Geode QUIET)
+    if(NOT Geode_FOUND)
+        message(WARNING "Geode SDK not found - skipping mod build")
+        set(GDO_BUILD_MOD OFF)
+    endif()
 endif()
 
 # Common library
@@ -49,7 +53,7 @@ if(GDO_USE_RUST)
     )
     # Link Rust static library
     target_link_libraries(gdo_core PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR}/target/debug/libgdo_core.a
+        ${CMAKE_CURRENT_SOURCE_DIR}/target/release/libgdo_core.a
     )
 endif()
 

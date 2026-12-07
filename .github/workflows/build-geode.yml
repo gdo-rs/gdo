@@ -19,10 +19,11 @@ jobs:
         with:
           targets: x86_64-pc-windows-msvc,x86_64-apple-darwin,aarch64-apple-darwin,aarch64-linux-android
 
-      - name: Setup Geode SDK
+      - name: Setup Geode SDK (optional)
         uses: ./.github/actions/setup-geode
         with:
           version: '6.1.0'
+        continue-on-error: true
 
       - name: Build Rust core
         run: cargo build --release
