@@ -1,0 +1,8 @@
+name: 'Setup Geode SDK'
+description: 'Sets up Geode SDK for building GDO'
+runs:
+  using: 'composite'
+  steps:
+    - name: Download Geode SDK
+      run: echo "Geode SDK setup placeholder"
+      shell: bash

@@ -1,0 +1,24 @@
+name: Build GDO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - run: cargo test
+
+  build-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y cmake g++ libgl1-mesa-dev
+      - run: mkdir build && cd build && cmake .. -DGDO_BUILD_MOD=OFF && make -j4
+      - run: cd build && ctest --output-on-failure

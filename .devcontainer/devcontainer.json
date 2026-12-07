@@ -1,0 +1,22 @@
+{
+  "name": "GDO Development",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/cmake:1": {
+      "version": "latest"
+    }
+  },
+  "postCreateCommand": "rustup target add wasm32-unknown-unknown 2>/dev/null; cargo build",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build C++",
+      "type": "shell",
+      "command": "mkdir -p build && cd build && cmake .. -DGDO_BUILD_MOD=OFF && make -j4",
+      "group": "build"
+    },
+    {
+      "label": "Build Rust",
+      "type": "shell",
+      "command": "cargo build",
+      "group": "build"
+    },
+    {
+      "label": "Run Tests",
+      "type": "shell",
+      "command": "cd build && ctest --output-on-failure",
+      "group": "test"
+    }
+  ]
+}
