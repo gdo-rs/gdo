@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "rust/gdo-core",
+    "rust/gdo-cli",
+    "rust/gdo-ffi",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["gdo-rs"]
+license = "MIT"
+
+[workspace.dependencies]

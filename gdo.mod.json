@@ -1,0 +1,61 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "org.gdo",
+  "name": "GDO",
+  "version": "3.9.1",
+  "developer": "gdo-rs",
+  "description": "Ultimate and definitive Geometry Dash optimizer",
+  "repository": "https://github.com/org/gdo",
+  "issues": {
+    "url": "https://github.com/org/gdo/issues"
+  },
+  "tags": [
+    "optimization",
+    "performance",
+    "utility"
+  ],
+  "resources": {
+    "sprites": [],
+    "shaders": [
+      "assets/shaders/optimized/*.frag"
+    ]
+  },
+  "dependencies": {
+    "geode.node-ids": ">=1.0.0"
+  },
+  "incompatibilities": {},
+  "settings": {
+    "render-optimization": {
+      "name": "Render Optimization",
+      "description": "Enable render pipeline optimizations",
+      "type": "bool",
+      "default": true
+    },
+    "physics-optimization": {
+      "name": "Physics Optimization",
+      "description": "Enable physics update optimizations",
+      "type": "bool",
+      "default": true
+    },
+    "memory-optimization": {
+      "name": "Memory Optimization",
+      "description": "Enable memory pool and streaming optimizations",
+      "type": "bool",
+      "default": true
+    },
+    "target-fps": {
+      "name": "Target FPS",
+      "description": "Target frame rate for optimization",
+      "type": "int",
+      "default": 240,
+      "min": 60,
+      "max": 1000
+    }
+  }
+}

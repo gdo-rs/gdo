@@ -1,0 +1,34 @@
+# Build artifacts
+build/
+dist/
+rust/target/
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.ninja
+build.ninja
+
+# IDE
+.vscode/.cache/
+.idea/
+*.swp
+*.swo
+
+# Rust
+Cargo.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

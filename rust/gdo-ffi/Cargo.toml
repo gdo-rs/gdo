@@ -1,0 +1,13 @@
+[package]
+name = "gdo-ffi"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+gdo-core = { path = "../gdo-core" }
+
+[lib]
+name = "gdo_ffi"
+crate-type = ["cdylib", "staticlib"]

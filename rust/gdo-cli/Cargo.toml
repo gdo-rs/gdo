@@ -1,0 +1,13 @@
+[package]
+name = "gdo-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+gdo-core = { path = "../gdo-core" }
+
+[[bin]]
+name = "gdo-cli"
+path = "src/main.rs"
