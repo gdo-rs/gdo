@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include "common/logging/logger.h"
 #include "mod/settings/settings.h"
 #include "mod/hooks/render/render_hooks.h"
 #include "mod/hooks/physics/physics_hooks.h"
@@ -18,35 +19,54 @@
 #include "mod/features/level/cleanup/unused_remover.h"
 #include "mod/features/level/compression/level_compressor.h"
 #include "mod/features/level/validation/level_validator.h"
-
 #include "core/scheduler/task_scheduler.h"
 
 using namespace geode::prelude;
 
 $on_mod(Loaded) {
-    GDO_LOG_INFO("GDO v1.0.0 loaded");
+    GDO_LOG_INFO("GDO v0.0.1-alpha loaded");
 
     // Initialize task scheduler
     gdo::core::scheduler::TaskScheduler::instance().init();
 
-    // Initialize features based on settings
+    // Register settings
+    gdo::mod::settings::register_settings();
+
+    // Install hooks based on settings
     auto& settings = Mod::get()->getSettings();
 
     if (settings.getBool("render-optimization")) {
         GDO_LOG_INFO("Render optimization enabled");
-        // Setup render hooks and features
+        gdo::mod::hooks::render::install_hooks();
     }
     if (settings.getBool("physics-optimization")) {
         GDO_LOG_INFO("Physics optimization enabled");
+        gdo::mod::hooks::physics::install_hooks();
     }
     if (settings.getBool("memory-optimization")) {
         GDO_LOG_INFO("Memory optimization enabled");
+        gdo::mod::hooks::memory::install_hooks();
     }
+
+    gdo::mod::hooks::level::install_hooks();
+    gdo::mod::hooks::ui::install_hooks();
+
+    // Initialize simulation optimizer
+    auto& sim = gdo::mod::features::physics::simulation::SimulationOptimizer::instance();
+    sim.set_fixed_timestep(1.0f / settings.getInt("target-fps"));
+    sim.enable_interpolation(true);
 
     GDO_LOG_INFO("GDO initialization complete");
 }
 
 $on_mod(Unloaded) {
     GDO_LOG_INFO("GDO unloaded");
+
+    gdo::mod::hooks::render::uninstall_hooks();
+    gdo::mod::hooks::physics::uninstall_hooks();
+    gdo::mod::hooks::memory::uninstall_hooks();
+    gdo::mod::hooks::level::uninstall_hooks();
+    gdo::mod::hooks::ui::uninstall_hooks();
+
     gdo::core::scheduler::TaskScheduler::instance().shutdown();
 }

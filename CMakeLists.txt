@@ -32,6 +32,7 @@ target_include_directories(gdo_common PUBLIC src)
 # Core library
 add_library(gdo_core STATIC
     src/core/analysis/level_analyzer.cpp
+    src/core/analysis/gmd_parser.cpp
     src/core/optimizer/optimizer_pass.cpp
     src/core/profiler/profiler.cpp
     src/core/scheduler/task_scheduler.cpp
