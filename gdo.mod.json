@@ -8,7 +8,7 @@
   },
   "id": "org.gdo",
   "name": "GDO",
-  "version": "3.9.1",
+  "version": "0.0.1-alpha",
   "developer": "gdo-rs",
   "description": "Ultimate and definitive Geometry Dash optimizer",
   "repository": "https://github.com/org/gdo",
@@ -16,9 +16,9 @@
     "url": "https://github.com/org/gdo/issues"
   },
   "tags": [
-    "optimization",
     "performance",
-    "utility"
+    "gameplay",
+    "enhancement"
   ],
   "resources": {
     "sprites": [],
@@ -29,7 +29,9 @@
   "dependencies": {
     "geode.node-ids": ">=1.0.0"
   },
-  "incompatibilities": {},
+  "incompatibilities": {
+    "cbf": "*"
+  },
   "settings": {
     "render-optimization": {
       "name": "Render Optimization",

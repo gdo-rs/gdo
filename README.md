@@ -1,6 +1,6 @@
 # GDO — Geometry Dash Optimizer
 
-**org.gdo** v3.9.1 by gdo-rs
+**org.gdo** v0.0.1-alpha by gdo-rs
 
 **org.gdo** — Ultimate and definitive Geometry Dash optimizer.
 
