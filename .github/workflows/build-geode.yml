@@ -1,0 +1,105 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-geode:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc,x86_64-apple-darwin,aarch64-apple-darwin,aarch64-linux-android
+
+      - name: Setup Geode SDK
+        uses: ./.github/actions/setup-geode
+        with:
+          version: '6.1.0'
+
+      - name: Build Rust core
+        run: cargo build --release
+
+      - name: Build Geode mod (Linux)
+        run: |
+          mkdir -p build && cd build
+          cmake .. -DGDO_BUILD_MOD=ON -DGDO_BUILD_TESTS=OFF
+          cmake --build . --config Release
+
+      - name: Package .geode
+        run: |
+          mkdir -p dist
+          # Create .geode package structure
+          mkdir -p gdo_mod
+          cp build/*.so gdo_mod/ 2>/dev/null || true
+          cp build/*.dll gdo_mod/ 2>/dev/null || true
+          cp gdo.mod.json gdo_mod/
+          cp -r resources gdo_mod/ 2>/dev/null || true
+          cd gdo_mod && zip -r ../dist/gdo.geode . && cd ..
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdo-geode
+          path: dist/gdo.geode
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - run: cargo build --release --target x86_64-pc-windows-msvc
+      - run: |
+          mkdir build && cd build
+          cmake .. -DGDO_BUILD_MOD=ON
+          cmake --build . --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gdo-windows
+          path: build/Release/*.dll
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin,aarch64-apple-darwin
+      - run: cargo build --release
+      - run: |
+          mkdir build && cd build
+          cmake .. -DGDO_BUILD_MOD=ON
+          cmake --build . --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gdo-macos
+          path: build/*.dylib
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25c
+      - run: cargo build --release --target aarch64-linux-android
+      - run: |
+          mkdir build && cd build
+          cmake .. -DGDO_BUILD_MOD=ON -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/android.cmake
+          cmake --build . --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gdo-android
+          path: build/*.so
