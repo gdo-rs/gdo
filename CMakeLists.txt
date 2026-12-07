@@ -45,6 +45,20 @@ target_link_libraries(gdo_core PUBLIC gdo_common)
 
 # Rust core (if enabled)
 if(GDO_USE_RUST)
+    # Determine Rust target triple based on platform
+    if(CMAKE_SYSTEM_NAME STREQUAL "Android")
+        set(RUST_TARGET "aarch64-linux-android")
+    elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+        if(CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64")
+            set(RUST_TARGET "aarch64-apple-darwin")
+        else()
+            set(RUST_TARGET "x86_64-apple-darwin")
+        endif()
+    elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+        set(RUST_TARGET "x86_64-pc-windows-msvc")
+    else()
+        set(RUST_TARGET "x86_64-unknown-linux-gnu")
+    endif()
     # Build Rust library
     add_custom_target(gdo_rust ALL
         COMMAND cargo build --release --manifest-path ${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml
