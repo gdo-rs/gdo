@@ -5,6 +5,7 @@
 #include "mod/features/level/compression/level_compressor.h"
 #include "mod/features/level/validation/level_validator.h"
 #include "core/analysis/level_analyzer.h"
+#include "core/analysis/gmd_parser.h"
 
 using namespace geode::prelude;
 
@@ -12,10 +13,29 @@ namespace gdo::mod::hooks::level {
 
 static bool installed_ = false;
 
+// Geode hooks for level loading/saving
+
+class $modify(GDOLevelHooks, LevelEditorLayer) {
+    void onPlaytest() {
+        GDO_LOG_INFO("Level playtest started");
+        LevelEditorLayer::onPlaytest();
+    }
+};
+
+class $modify(GDOLevelLoadHooks, GameManager) {
+    void loadLevel(int levelID) {
+        GDO_LOG_INFO("Loading level: " + std::to_string(levelID));
+        
+        auto& validator = gdo::mod::features::level::validation::LevelValidator::instance();
+        // Validate on load
+        
+        GameManager::loadLevel(levelID);
+    }
+};
+
 void install_hooks() {
     if (installed_) return;
     GDO_LOG_INFO("Installing level hooks");
-
     installed_ = true;
     GDO_LOG_INFO("Level hooks installed successfully");
 }
